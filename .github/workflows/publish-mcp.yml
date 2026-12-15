@@ -36,13 +36,13 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/bgdnkor/ai-readiness-seo-auditor:1.0.0
+            ghcr.io/bgdnkor/ai-readiness-seo-auditor:1.0.1
             ghcr.io/bgdnkor/ai-readiness-seo-auditor:latest
 
       - name: Smoke-test MCP stdio inside OCI image
         run: |
           printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
-            | docker run -i --rm ghcr.io/bgdnkor/ai-readiness-seo-auditor:1.0.0
+            | docker run -i --rm ghcr.io/bgdnkor/ai-readiness-seo-auditor:1.0.1
 
       - name: Download mcp-publisher
         run: |

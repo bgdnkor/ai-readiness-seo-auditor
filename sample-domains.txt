@@ -1,0 +1,10 @@
+stripe.com
+supabase.com
+cloudflare.com
+linear.app
+posthog.com
+github.com
+bbc.com
+anthropic.com
+shopify.com
+vercel.com

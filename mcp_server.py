@@ -16,7 +16,7 @@ if str(ROOT) not in sys.path:
 
 import auditor  # noqa: E402
 
-SERVER_INFO = {"name": "ai-readiness-seo-auditor", "version": "0.1.0"}
+SERVER_INFO = {"name": "ai-readiness-seo-auditor", "version": "1.0.0"}
 PROTOCOL_VERSION = "2024-11-05"
 
 TOOLS = [

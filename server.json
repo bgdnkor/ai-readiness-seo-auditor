@@ -8,14 +8,20 @@
     "url": "https://github.com/bgdnkor/ai-readiness-seo-auditor",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/bgdnkor/ai-readiness-seo-auditor:1.0.0",
+      "identifier": "ghcr.io/bgdnkor/ai-readiness-seo-auditor:1.0.1",
       "transport": {
         "type": "stdio"
       }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ai-readiness-api.gangkor1991.workers.dev/mcp"
     }
   ]
 }

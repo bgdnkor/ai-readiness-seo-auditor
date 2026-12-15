@@ -1,0 +1,81 @@
+{
+  "name": "Bulk AI Readiness (llms.txt + AI Bots) & Technical SEO Audit",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    websites: [\n      'stripe.com',\n      'supabase.com',\n      'cloudflare.com',\n      'linear.app',\n      'posthog.com'\n    ],\n    maxConcurrency: 10\n  }\n}];"
+      },
+      "id": "set-domains",
+      "name": "Domains List",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/cornflower_quintuplet~ai-readiness-seo-auditor/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "run-auditor",
+      "name": "Run AI Readiness & SEO Auditor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.aiReadinessScore }}",
+              "operation": "smaller",
+              "value2": 70
+            }
+          ]
+        }
+      },
+      "id": "filter-low-ai",
+      "name": "Filter Low AI Readiness (<70)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [940, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "Domains List", "type": "main", "index": 0 }]]
+    },
+    "Domains List": {
+      "main": [[{ "node": "Run AI Readiness & SEO Auditor", "type": "main", "index": 0 }]]
+    },
+    "Run AI Readiness & SEO Auditor": {
+      "main": [[{ "node": "Filter Low AI Readiness (<70)", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

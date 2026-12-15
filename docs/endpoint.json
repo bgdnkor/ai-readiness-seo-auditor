@@ -1,6 +1,6 @@
 {
-  "api_base": "https://cf426a0437cd314a-82-70-55-116.serveousercontent.com",
-  "openapi": "https://cf426a0437cd314a-82-70-55-116.serveousercontent.com/openapi.json",
-  "x402_discovery": "https://cf426a0437cd314a-82-70-55-116.serveousercontent.com/.well-known/x402",
-  "updated_utc": "2026-12-15T20:02:41Z"
+  "api_base": "https://ai-readiness-api.gangkor1991.workers.dev",
+  "openapi": "https://ai-readiness-api.gangkor1991.workers.dev/openapi.json",
+  "x402_discovery": "https://ai-readiness-api.gangkor1991.workers.dev/.well-known/x402",
+  "updated_utc": "2026-12-15T21:04:53Z"
 }

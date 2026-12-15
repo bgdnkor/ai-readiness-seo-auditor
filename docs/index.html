@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Readiness &amp; llms.txt Quality Auditor — Free Tool, MCP &amp; x402 API</title>
-  <meta name="description" content="Audit whether ChatGPT, Claude, and Perplexity can read and cite your website. Detect plugin auto-generated llms.txt, RFC-9309 AI bot blocks, Schema.org JSON-LD, and generate a clean starter /llms.txt.">
+  <meta name="description" content="Audit whether ChatGPT, Claude, and Perplexity can read and cite your website. Detect plugin auto-generated llms.txt, RFC-9309 AI bot blocks, Schema.org JSON-LD, and pay-per-call x402 v2 Micro-API on Base USDC.">
   <style>
     :root { --bg:#0b1020; --card:#121933; --border:#243056; --text:#e2e8f0; --muted:#94a3b8; --accent:#38bdf8; --btn:#2563eb; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
     * { box-sizing:border-box; }
@@ -23,22 +23,26 @@
     button:hover { background:#1d4ed8; }
     button:disabled { opacity:.6; cursor:wait; }
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; }
-    .pill { display:inline-block; padding:.15rem .55rem; border-radius:999px; font-size:.8rem; font-weight:600; background:#1e293b; color:var(--accent); margin-right:.35rem; }
+    .pill { display:inline-block; padding:.15rem .55rem; border-radius:999px; font-size:.8rem; font-weight:600; background:#1e293b; color:var(--accent); margin-right:.35rem; margin-bottom:.35rem; }
     .score-box { display:flex; gap:1rem; flex-wrap:wrap; margin:.8rem 0; }
     .metric { background:#0b1020; border:1px solid var(--border); border-radius:10px; padding:.7rem 1rem; min-width:160px; }
     .metric .num { font-size:1.8rem; font-weight:700; }
     .g { color:var(--ok); } .y { color:var(--warn); } .r { color:var(--bad); }
-    pre, code { font-family:ui-monospace,SFMono-Regular,monospace; font-size:.88rem; }
+    pre, code { font-family:ui-monospace,SFMono-Regular,monospace; font-size:.86rem; }
     pre { background:#0b1020; border:1px solid var(--border); border-radius:8px; padding:.9rem; overflow:auto; white-space:pre-wrap; }
     code { background:#1e293b; padding:.12rem .35rem; border-radius:4px; }
+    table { width:100%; border-collapse:collapse; margin-top:.6rem; font-size:.9rem; }
+    th, td { text-align:left; padding:.45rem .55rem; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-weight:600; }
     small { color:var(--muted); }
+    footer { margin-top:2rem; color:var(--muted); font-size:.85rem; }
   </style>
 </head>
 <body>
 <div class="wrap">
   <div>
     <span class="pill">Open Source · MIT</span>
-    <span class="pill">MCP Server</span>
+    <span class="pill">MCP Server · OCI / stdio</span>
     <span class="pill">n8n Template</span>
     <span class="pill">x402 v2 · Base USDC</span>
   </div>
@@ -51,40 +55,64 @@
       <input id="domainInput" placeholder="stripe.com" value="stripe.com" required>
       <button id="runBtn" type="submit">Audit Domain</button>
     </form>
-    <p><small>Live API endpoint: <code id="apiLabel"></code> · Or <a id="fullReportLink" href="#" target="_blank">open full HTML report + starter /llms.txt draft →</a></small></p>
+    <p><small>Live API endpoint: <code id="apiLabel"></code> · <a id="openapiLink" href="#" target="_blank">OpenAPI 3.1</a> · <a id="fullReportLink" href="#" target="_blank">open full HTML report + starter /llms.txt draft →</a></small></p>
     <div id="result" style="display:none;margin-top:1rem;"></div>
+  </div>
+
+  <div class="card">
+    <h2>x402 v2 Micro-API Pricing (Base Mainnet USDC · Zero Signup / Zero KYC)</h2>
+    <p>Standard <strong>x402 v2</strong> (<code>exact</code> / EIP-3009 on <code>eip155:8453</code>) via PayAI facilitator (<code>PAYMENT-REQUIRED</code> / <code>PAYMENT-SIGNATURE</code>). Discover all routes automatically via <code>GET /openapi.json</code> or <code>GET /.well-known/x402</code>.</p>
+    <table>
+      <thead><tr><th>Endpoint</th><th>Price (USDC)</th><th>Capability</th></tr></thead>
+      <tbody>
+        <tr><td><code>POST /api/x402/markdown</code></td><td><strong>$0.005</strong></td><td>Clean LLM-ready Markdown + metadata from any URL</td></tr>
+        <tr><td><code>POST /api/x402/audit</code></td><td><strong>$0.010</strong></td><td>AI Readiness, <code>llms.txt</code> quality, AI bot matrix &amp; SEO audit</td></tr>
+        <tr><td><code>POST /api/x402/enrich</code></td><td><strong>$0.020</strong></td><td>Ranked B2B emails, E.164 phones, MX, tech stack &amp; live ATS jobs</td></tr>
+        <tr><td><code>POST /api/x402/intel</code></td><td><strong>$0.025</strong></td><td>Combined AI Readiness audit + B2B enrichment</td></tr>
+        <tr><td><code>POST /api/x402/bulk-audit</code></td><td><strong>$0.250</strong></td><td>Bulk audit + enrich up to 50 domains</td></tr>
+      </tbody>
+    </table>
+    <p><small>PayTo (Base Mainnet): <code>0x07cc7213584460407466aC7c3Fe2B00022d8Ab63</code></small></p>
   </div>
 
   <div class="grid">
     <div class="card">
       <h2>1. CLI &amp; MCP Server</h2>
-      <p>Run locally with zero browsers or API keys, or attach straight to Claude Desktop / Cursor:</p>
-      <pre>pip install httpx beautifulsoup4 lxml
-python auditor.py sample-domains.txt out.json</pre>
+      <p>Run locally with zero browsers or API keys, or attach straight to Claude Desktop / Cursor via Docker or Python:</p>
+      <pre>docker run -i --rm ghcr.io/bgdnkor/ai-readiness-seo-auditor:1.0.0</pre>
       <p><a href="https://github.com/bgdnkor/ai-readiness-seo-auditor" target="_blank">ai-readiness-seo-auditor →</a></p>
     </div>
     <div class="card">
       <h2>2. B2B Contact &amp; Hiring Enricher</h2>
       <p>Extract ranked business emails, E.164 phones, MX provider, tech stack, and live ATS jobs (Greenhouse, Lever, Ashby, SmartRecruiters):</p>
+      <pre>docker run -i --rm ghcr.io/bgdnkor/b2b-contact-enricher:1.0.0</pre>
       <p><a href="https://github.com/bgdnkor/b2b-contact-enricher" target="_blank">b2b-contact-enricher →</a></p>
     </div>
-    <div class="card">
-      <h2>3. Paid Micro-API &amp; Bulk (x402 v2 · Base USDC)</h2>
-      <p>Pay-per-call AI Readiness &amp; B2B Enrichment on Base Mainnet (<code>eip155:8453</code>) — micro-API from <strong>$0.005 USDC</strong> and bulk (up to 50 domains) for <strong>$0.25 USDC</strong>. No account, no API key, no KYC.</p>
-      <p><small>Standard <strong>x402 v2</strong> (<code>exact</code> / EIP-3009) via PayAI facilitator (<code>PAYMENT-REQUIRED</code> / <code>PAYMENT-SIGNATURE</code>) · Discovery: <code>GET /openapi.json</code><br>PayTo (Base): <code>0x07cc7213584460407466aC7c3Fe2B00022d8Ab63</code></small></p>
-    </div>
   </div>
+
+  <footer>
+    MCP Servers &amp; Connectors directory: <a href="https://glama.ai/mcp/servers/@bgdnkor/ai-readiness-seo-auditor" target="_blank">Glama Server</a> · <a href="https://glama.ai/mcp/connectors" target="_blank">Glama MCP Connectors</a> · <a href="https://github.com/bgdnkor" target="_blank">GitHub @bgdnkor</a>
+  </footer>
 </div>
 <script>
-  const API_BASE = "https://3fc959ed475ae325-82-70-55-116.serveousercontent.com";
-  document.getElementById("apiLabel").textContent = API_BASE;
+  let API_BASE = "https://459b10afd3060e66-82-70-55-116.serveousercontent.com";
+  const apiLabel = document.getElementById("apiLabel");
+  const openapiLink = document.getElementById("openapiLink");
   const fullLink = document.getElementById("fullReportLink");
   const inp = document.getElementById("domainInput");
+
   function syncLink() {
+    apiLabel.textContent = API_BASE;
+    openapiLink.href = API_BASE + "/openapi.json";
     fullLink.href = API_BASE + "/report?domain=" + encodeURIComponent(inp.value.trim() || "stripe.com");
   }
   inp.addEventListener("input", syncLink);
   syncLink();
+
+  fetch("./endpoint.json", { cache: "no-store" })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.api_base) { API_BASE = d.api_base.replace(/\/+$/, ""); syncLink(); } })
+    .catch(() => {});
 
   function cls(v) { return v >= 70 ? "g" : v >= 40 ? "y" : "r"; }
   function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
@@ -113,7 +141,7 @@ python auditor.py sample-domains.txt out.json</pre>
           <p><small>Schema: <code>${esc((d.schemaTypes||[]).join(", ") || "none")}</code> · Blocked AI bots: <code>${esc((d.aiBotsBlocked||[]).join(", ") || "none")}</code> · <a href="${API_BASE}/report?domain=${encodeURIComponent(d.domain)}" target="_blank">Open Full Report &amp; Starter llms.txt →</a></small></p>`;
       }
     } catch (err) {
-      box.innerHTML = `<p class="y">Live tunnel unreachable from browser (${esc(err.message)}). Run locally via CLI or open <a href="${API_BASE}/report?domain=${encodeURIComponent(dom)}" target="_blank">direct report link</a>.</p>`;
+      box.innerHTML = `<p class="y">Live tunnel unreachable from browser (${esc(err.message)}). Run locally via CLI/Docker or open <a href="${API_BASE}/report?domain=${encodeURIComponent(dom)}" target="_blank">direct report link</a>.</p>`;
     } finally {
       btn.disabled = false; btn.textContent = "Audit Domain";
     }

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bgdnkor/ai-readiness-seo-auditor",
+  "title": "AI Readiness & llms.txt Auditor",
+  "description": "Audit AI Search Readiness (llms.txt quality, AI crawler robots.txt), JSON-LD Schema & Technical SEO",
+  "websiteUrl": "https://bgdnkor.github.io/ai-readiness-seo-auditor/",
+  "repository": {
+    "url": "https://github.com/bgdnkor/ai-readiness-seo-auditor",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/bgdnkor/ai-readiness-seo-auditor:1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

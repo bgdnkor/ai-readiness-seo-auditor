@@ -1,10 +1,14 @@
 # AI Readiness, `llms.txt` Quality, Schema & Technical SEO Auditor
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![MCP Server](https://img.shields.io/badge/MCP-stdio%20%7C%20OCI-purple.svg)](#mcp-server-claude-desktop--cursor--windsurf)
+[![x402 v2 Base USDC](https://img.shields.io/badge/x402%20v2-Base%20USDC%20from%20%240.005-0052FF.svg)](#hosted-x402-v2-micro-api-base-mainnet-usdc--zero-signup-zero-kyc)
+
 Fast, HTTP-only bulk auditor for **GEO / AEO (AI Search Readiness)**, **`llms.txt` quality & plugin auto-generation detection**, **RFC-9309 `robots.txt` AI crawler permissions**, **JSON-LD Schema.org structured data**, **HTTP security headers**, and **technical SEO**.
 
 Zero headless browsers. Zero proxies. Zero external API keys. MIT licensed.
 
-- **Live Web UI & Docs:** https://bgdnkor.github.io/ai-readiness-seo-auditor/
+- **Live Web UI, x402 API Endpoint & Docs:** https://bgdnkor.github.io/ai-readiness-seo-auditor/
 - **Companion Repo (B2B Enrichment):** https://github.com/bgdnkor/b2b-contact-enricher
 
 ## Why `llms.txt` *Quality* Matters (Not Just Presence)
@@ -27,17 +31,31 @@ Across 130 digital agency websites we audited, **56%** (`73/130`) serve `/llms.t
 - WCAG-accurate image `alt` audit (separates missing `alt` from decorative `alt=""`, ignores `aria-hidden`, tracking pixels, and inline SVG data URIs)
 - OpenGraph (`og:title`, `og:image`), Twitter Card, HTTPS, redirect count, TTFB (ms), `robots.txt`, `sitemap.xml`, and HTTP security headers (`HSTS`, `CSP`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`)
 
-## Quickstart (CLI)
-
-```bash
-pip install -r requirements.txt
-python auditor.py sample-domains.txt results.json 10
-```
-
 ## MCP Server (Claude Desktop / Cursor / Windsurf)
 
-Exposes `audit_website` and `audit_websites_bulk` over standard JSON-RPC 2.0 stdio:
+Exposes 3 tools over standard JSON-RPC 2.0 `stdio`:
+- `audit_website(url)` — full AI Search Readiness + `llms.txt` quality + SEO audit for one domain
+- `audit_websites_bulk(urls, maxConcurrency)` — concurrent bulk audit up to 50 domains
+- `generate_llms_txt(url)` — generates a clean, llmstxt.org-compliant starter `/llms.txt`
 
+### Option A: Docker / OCI (zero Python setup)
+```json
+{
+  "mcpServers": {
+    "ai-readiness-seo-auditor": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "ghcr.io/bgdnkor/ai-readiness-seo-auditor:1.0.0"]
+    }
+  }
+}
+```
+
+### Option B: Local Python
+```bash
+git clone https://github.com/bgdnkor/ai-readiness-seo-auditor.git
+cd ai-readiness-seo-auditor
+pip install -r requirements.txt
+```
 ```json
 {
   "mcpServers": {
@@ -49,13 +67,36 @@ Exposes `audit_website` and `audit_websites_bulk` over standard JSON-RPC 2.0 std
 }
 ```
 
+## Glama MCP Server Listing
+
+You can browse this server's tools, inspect its quality checks, and test it online using [Glama MCP Inspector](https://glama.ai/mcp/inspector) on its [Glama MCP Server listing](https://glama.ai/mcp/servers/@bgdnkor/ai-readiness-seo-auditor):
+
+[![ai-readiness-seo-auditor MCP server](https://glama.ai/mcp/servers/@bgdnkor/ai-readiness-seo-auditor/badges/card.svg)](https://glama.ai/mcp/servers/@bgdnkor/ai-readiness-seo-auditor)
+
+## Hosted x402 v2 Micro-API (Base Mainnet USDC — Zero Signup, Zero KYC)
+
+Need clean Markdown extraction, AI Readiness audits, or B2B company enrichment from an autonomous agent without running Python locally? Our hosted **x402 v2** API (`exact` / EIP-3009 USDC on Base Mainnet `eip155:8453`, PayAI facilitator, gas-sponsored settlement) requires **zero accounts, zero API keys, and zero KYC**:
+
+| Endpoint | Price (Base USDC) | What it returns |
+|---|---:|---|
+| `POST /api/x402/markdown` | `$0.005` | Clean LLM-ready Markdown + metadata extracted from any public URL |
+| `POST /api/x402/audit` | `$0.010` | Full AI Readiness, `llms.txt` quality, AI bot matrix, Schema & SEO audit |
+| `POST /api/x402/enrich` | `$0.020` | Ranked B2B emails, E.164 phones, MX, tech stack & live ATS jobs |
+| `POST /api/x402/intel` | `$0.025` | Combined AI Readiness audit + B2B enrichment in one call |
+| `POST /api/x402/bulk-audit` | `$0.250` | Bulk audit + enrich up to 50 domains in a single batch |
+
+Machine-readable discovery (`OpenAPI 3.1` with `x-payment-info`, `/.well-known/x402`, and live endpoint URL) is published at **[bgdnkor.github.io/ai-readiness-seo-auditor](https://bgdnkor.github.io/ai-readiness-seo-auditor/)**.
+
+## Quickstart (CLI)
+
+```bash
+pip install -r requirements.txt
+python auditor.py sample-domains.txt results.json 10
+```
+
 ## n8n Workflow
 
 Import `n8n-workflow-template.json` into n8n to bulk-audit prospect domains and filter leads with `aiReadinessScore < 70` or auto-generated `llms.txt`.
-
-## Hosted Bulk API (x402 / Base Mainnet USDC — Zero Signup, Zero KYC)
-
-Want to audit + enrich up to 50 domains via HTTP without installing Python? Our hosted endpoint supports standard **HTTP 402 Payment Required** with on-chain **Base Mainnet USDC** (`eip155:8453`, `$1.00 USDC` per 50-domain batch) — no accounts, no API keys, no KYC. See the live endpoint link on [bgdnkor.github.io/ai-readiness-seo-auditor](https://bgdnkor.github.io/ai-readiness-seo-auditor/).
 
 ## Benchmarks
 - **100 SaaS/dev/media domains:** `93/100` HTTP-OK in `70s`, zero browsers/proxies, `69/93` valid `llms.txt` (only ~7% plugin-generated in tech/SaaS vs ~31% in agencies).

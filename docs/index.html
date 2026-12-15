@@ -65,13 +65,13 @@
     <table>
       <thead><tr><th>Endpoint</th><th>Price (USDC)</th><th>Capability</th></tr></thead>
       <tbody>
-        <tr><td><code>POST /api/x402/extract</code></td><td><strong>$0.005</strong></td><td>Clean LLM-ready Markdown + metadata from any URL</td></tr>
-        <tr><td><code>POST /api/x402/audit</code></td><td><strong>$0.010</strong></td><td>AI Readiness, <code>llms.txt</code> quality, AI bot matrix &amp; SEO audit</td></tr>
-        <tr><td><code>POST /api/x402/generate-llms</code></td><td><strong>$0.010</strong></td><td>Crawl sitemap &amp; generate a ready-to-publish <code>/llms.txt</code></td></tr>
-        <tr><td><code>POST /api/x402/audit-fix</code></td><td><strong>$0.015</strong></td><td>Audit AI Readiness + auto-generate fixed <code>/llms.txt</code> (before/after score)</td></tr>
-        <tr><td><code>POST /api/x402/enrich</code></td><td><strong>$0.020</strong></td><td>Ranked B2B emails, E.164 phones, MX, tech stack &amp; live ATS jobs</td></tr>
-        <tr><td><code>POST /api/x402/intel</code></td><td><strong>$0.025</strong></td><td>Combined AI Readiness audit + B2B enrichment</td></tr>
-        <tr><td><code>POST /api/x402/bulk</code></td><td><strong>$0.250</strong></td><td>Bulk audit + enrich up to 50 domains</td></tr>
+        <tr><td><code>GET/POST /api/x402/extract</code></td><td><strong>$0.005</strong></td><td>Clean LLM-ready Markdown + metadata from any URL</td></tr>
+        <tr><td><code>GET/POST /api/x402/audit</code></td><td><strong>$0.010</strong></td><td>AI Readiness, <code>llms.txt</code> quality, AI bot matrix &amp; SEO audit</td></tr>
+        <tr><td><code>GET/POST /api/x402/generate-llms</code></td><td><strong>$0.010</strong></td><td>Crawl sitemap &amp; generate a ready-to-publish <code>/llms.txt</code></td></tr>
+        <tr><td><code>GET/POST /api/x402/audit-fix</code></td><td><strong>$0.015</strong></td><td>Audit AI Readiness + auto-generate fixed <code>/llms.txt</code> (before/after score)</td></tr>
+        <tr><td><code>GET/POST /api/x402/enrich</code></td><td><strong>$0.020</strong></td><td>Ranked B2B emails, MX provider, tech stack &amp; live ATS jobs</td></tr>
+        <tr><td><code>GET/POST /api/x402/intel</code></td><td><strong>$0.025</strong></td><td>Combined AI Readiness audit + B2B enrichment</td></tr>
+        <tr><td><code>POST /api/x402/bulk</code></td><td><strong>$0.250</strong></td><td>Bulk audit + enrich up to 20 domains</td></tr>
       </tbody>
     </table>
     <p><small>PayTo (Base Mainnet): <code>0x07cc7213584460407466aC7c3Fe2B00022d8Ab63</code></small></p>
@@ -81,25 +81,26 @@
     <div class="card">
       <h2>1. AI Readiness &amp; llms.txt Auditor</h2>
       <p>Audit <code>llms.txt</code> quality, RFC-9309 AI bots, Schema.org JSON-LD &amp; SEO. LIVE in Official MCP Registry &amp; Glama:</p>
-      <pre>docker run -i --rm ghcr.io/bgdnkor/ai-readiness-seo-auditor:1.0.0</pre>
+      <pre>docker run -i --rm ghcr.io/bgdnkor/ai-readiness-seo-auditor:1.0.1</pre>
+      <p><small>Or connect directly via Remote MCP (Streamable HTTP): <code>https://ai-readiness-api.gangkor1991.workers.dev/mcp</code></small></p>
       <p><a href="https://github.com/bgdnkor/ai-readiness-seo-auditor" target="_blank">GitHub →</a> · <a href="https://glama.ai/mcp/servers/@bgdnkor/ai-readiness-seo-auditor" target="_blank">Glama →</a></p>
     </div>
     <div class="card">
       <h2>2. B2B Contact &amp; Hiring Enricher</h2>
       <p>Extract ranked business emails, E.164 phones, MX provider, tech stack, and live ATS jobs (Greenhouse, Lever, Ashby, SmartRecruiters):</p>
-      <pre>docker run -i --rm ghcr.io/bgdnkor/b2b-contact-enricher:1.0.0</pre>
+      <pre>docker run -i --rm ghcr.io/bgdnkor/b2b-contact-enricher:1.0.1</pre>
       <p><a href="https://github.com/bgdnkor/b2b-contact-enricher" target="_blank">GitHub →</a> · <a href="https://glama.ai/mcp/servers/@bgdnkor/b2b-contact-enricher" target="_blank">Glama →</a></p>
     </div>
     <div class="card">
       <h2>3. URL to Clean Markdown MCP</h2>
       <p>SSRF-hardened URL-to-Markdown &amp; structured LLM metadata extractor. Zero headless browsers, zero paid API keys:</p>
-      <pre>docker run -i --rm ghcr.io/bgdnkor/url-to-markdown-mcp:1.0.0</pre>
+      <pre>docker run -i --rm ghcr.io/bgdnkor/url-to-markdown-mcp:1.0.1</pre>
       <p><a href="https://github.com/bgdnkor/url-to-markdown-mcp" target="_blank">GitHub →</a></p>
     </div>
     <div class="card">
       <h2>4. llms.txt Generator &amp; Fixer MCP</h2>
       <p>Audit existing <code>/llms.txt</code> and auto-generate a clean, sitemap-backed <code>llmstxt.org</code> file with before/after scoring:</p>
-      <pre>docker run -i --rm ghcr.io/bgdnkor/llms-txt-generator-mcp:1.0.0</pre>
+      <pre>docker run -i --rm ghcr.io/bgdnkor/llms-txt-generator-mcp:1.0.1</pre>
       <p><a href="https://github.com/bgdnkor/llms-txt-generator-mcp" target="_blank">GitHub →</a></p>
     </div>
   </div>
@@ -109,7 +110,7 @@
   </footer>
 </div>
 <script>
-  let API_BASE = "https://cf426a0437cd314a-82-70-55-116.serveousercontent.com";
+  let API_BASE = "https://ai-readiness-api.gangkor1991.workers.dev";
   const apiLabel = document.getElementById("apiLabel");
   const openapiLink = document.getElementById("openapiLink");
   const fullLink = document.getElementById("fullReportLink");

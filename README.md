@@ -3,6 +3,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![MCP Server](https://img.shields.io/badge/MCP-stdio%20%7C%20OCI-purple.svg)](#mcp-server-claude-desktop--cursor--windsurf)
 [![x402 v2 Base USDC](https://img.shields.io/badge/x402%20v2-Base%20USDC%20from%20%240.005-0052FF.svg)](#hosted-x402-v2-micro-api-base-mainnet-usdc--zero-signup-zero-kyc)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bgdnkor-ai-readiness-seo-auditor-df7537da/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bgdnkor-ai-readiness-seo-auditor-df7537da)
+
 
 Fast, HTTP-only bulk auditor for **GEO / AEO (AI Search Readiness)**, **`llms.txt` quality & plugin auto-generation detection**, **RFC-9309 `robots.txt` AI crawler permissions**, **JSON-LD Schema.org structured data**, **HTTP security headers**, and **technical SEO**.
 
